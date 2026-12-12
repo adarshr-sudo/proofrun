@@ -1,6 +1,6 @@
 # Control plane image. Sessions themselves run in sibling containers,
 # which is why the docker CLI and socket are mounted (see compose).
-FROM golang:1.27 AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

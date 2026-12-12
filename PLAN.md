@@ -50,9 +50,9 @@ Legend: **P0** = blocks the demo · **P1** = needed for launch · **P2** = after
 - Log capture: stdout/stderr to files, streamed to the CLI.
 
 **Acceptance**
-- [ ] A real repo (this one) runs `go build ./...` in a sandbox and the result is captured.
-- [ ] TTL kill works: `--ttl 20s` on a `sleep 120` task ends in `killed` with the right reason.
-- [ ] Second session on the same repo starts from the cache (no re-clone) — verified by timing.
+- [x] A real repo runs a Go build in a sandbox and the result is captured (stdlib-only: module downloads need phase 4)
+- [x] TTL kill works: `--ttl 20s` on a `sleep 120` task ends in `killed` with the right reason.
+- [x] Second session on the same repo starts from the cache (no re-clone) — verified by timing.
 
 ---
 

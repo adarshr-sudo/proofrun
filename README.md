@@ -4,7 +4,9 @@
 
 **Status: week 1 — the control plane runs tasks and records them. Verification is next.**
 
-What works today: `proofrun up`, `run` (host or docker backend), `sessions`, `logs`; a SQLite record per session with status, exit code, timings and captured output; a worktree per session so concurrent runs can't touch each other; TTL enforcement that kills the whole process group.
+What works today: `proofrun up`, `run` (host or docker backend), `sessions`, `logs`; a SQLite record per session; a worktree per session so concurrent runs can't touch each other; TTL enforcement that kills the whole process group.
+
+The docker backend runs as the invoking uid (not root), with `--network none`. Verified by tests: a container cannot reach the network, and files come back owned by you. Builds that need the Go module proxy fail today — that is the phase-4 egress allowlist, and it is the reason the recorder has to capture per-command exit codes rather than the shell's final one.
 
 What does not exist yet: the evidence bundle, `verify`, egress control, secret brokering. Those are phases 2–4 in the [build plan](PLAN.md).
 

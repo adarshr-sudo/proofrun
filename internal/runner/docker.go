@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -40,7 +41,14 @@ func (d Docker) Run(ctx context.Context, req Request, out io.Writer) (Result, er
 		bin = "docker"
 	}
 
-	args := dockerArgs(req.Repo, image, d.User, req.Task)
+	// Default to the invoking user so files in the mounted worktree are not
+	// left owned by root on the host.
+	user := d.User
+	if user == "" {
+		user = fmt.Sprintf("%d:%d", os.Getuid(), os.Getgid())
+	}
+
+	args := dockerArgs(req.Repo, image, user, req.Task)
 	cmd := exec.CommandContext(ctx, bin, args...)
 	cmd.Stdout = out
 	cmd.Stderr = out
@@ -77,11 +85,15 @@ func dockerArgs(repo, image, user, task string) []string {
 		"-v", repo + ":/work",
 		"-w", "/work",
 		"--network", "none", // deny by default; phase 4 adds an allowlisted proxy
+		"-e", "HOME=/tmp", // numeric uids rarely have a passwd entry; keep tools happy
 	}
 	if user != "" {
 		args = append(args, "--user", user)
 	}
-	args = append(args, image, "bash", "-lc", task)
+	// Non-login sh: alpine and most minimal images have no bash, and a login
+	// shell (-l) re-reads /etc/profile, which resets PATH and loses the
+	// image's own ENV (e.g. /usr/local/go/bin in golang images).
+	args = append(args, image, "sh", "-c", task)
 	return args
 }
 
