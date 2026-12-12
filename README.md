@@ -2,9 +2,13 @@
 
 > **The agent's claim of success is not a verifiable artifact.**
 
-**Status: week 0 — problem statement only. No code yet.**
+**Status: week 0 — problem statement + build plan. Code starts week 1.**
 
-I'm writing this before writing the code, because the problem is the only interesting part so far. If it's wrong, the code would be wasted.
+I wrote the problem down before the code, because the problem is the only interesting part so far. If it's wrong, the code would be wasted.
+
+- [Build plan](PLAN.md) — 6 phases, acceptance criteria per phase, architecture decisions
+- [Evidence format v0](docs/evidence-v0.md) — the artifact the whole project exists to produce
+- [Falsification round](https://github.com/adarshr-sudo/proofrun/issues/1) — what would make me stop
 
 ---
 
