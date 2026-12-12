@@ -1,2 +1,5 @@
-# scratch
-*.local
+/bin/
+.demo/
+*.db
+*.db-shm
+*.db-wal

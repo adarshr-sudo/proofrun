@@ -1,0 +1,25 @@
+# Single-node control plane.
+#
+# The docker socket is mounted so the docker backend can start sibling
+# containers. That is a real privilege: anyone with the socket is root on the
+# host. Phase 4 narrows this; until then, do not expose this on a network you
+# do not control.
+services:
+  proofrun:
+    build: .
+    ports:
+      - "127.0.0.1:7766:7766"
+    environment:
+      PROOFRUN_DATA: /data
+      PROOFRUN_ADDR: http://127.0.0.1:7766
+    volumes:
+      - proofrun-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7766/healthz"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
+
+volumes:
+  proofrun-data:

@@ -2,7 +2,11 @@
 
 > **The agent's claim of success is not a verifiable artifact.**
 
-**Status: week 0 — problem statement + build plan. Code starts week 1.**
+**Status: week 1 — the control plane runs tasks and records them. Verification is next.**
+
+What works today: `proofrun up`, `run` (host or docker backend), `sessions`, `logs`; a SQLite record per session with status, exit code, timings and captured output; a worktree per session so concurrent runs can't touch each other; TTL enforcement that kills the whole process group.
+
+What does not exist yet: the evidence bundle, `verify`, egress control, secret brokering. Those are phases 2–4 in the [build plan](PLAN.md).
 
 I wrote the problem down before the code, because the problem is the only interesting part so far. If it's wrong, the code would be wasted.
 

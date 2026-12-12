@@ -33,9 +33,9 @@ Legend: **P0** = blocks the demo · **P1** = needed for launch · **P2** = after
 - `make demo` → starts everything, runs one hardcoded echo session, prints the record.
 
 **Acceptance**
-- [ ] Fresh machine: `docker compose up -d && proofrun run --repo . --task "echo hi"` produces a session record with a start/end time and exit code.
-- [ ] Killing the control plane mid-session leaves the session marked `running` with a recorded heartbeat gap (no silent corruption).
-- [ ] `proofrun sessions` lists past sessions from SQLite.
+- [x] Fresh machine: `docker compose up -d && proofrun run --repo . --task "echo hi"` produces a session record with a start/end time and exit code.
+- [x] Killing the control plane mid-session leaves the session marked `running` with a recorded heartbeat gap (no silent corruption).
+- [x] `proofrun sessions` lists past sessions from SQLite.
 
 **Deliberately not yet:** real isolation, real recording, any agent.
 
